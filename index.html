@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Mohammadkazem Jamshidi — Digital Card</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-hover: #1a1a21;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+      --accent-text: #09090b;
+      --glow: rgba(255, 255, 255, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(600px circle at 50% 0%, rgba(255, 255, 255, 0.05), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #27272a 0%, #18181b 100%);
+      border: 1px solid var(--border-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 16px;
+      box-shadow: 0 0 0 6px var(--glow);
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .role {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .primary-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-item:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .link-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+
+    .link-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .link-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .link-value {
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chevron {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="avatar" id="avatar">MJ</div>
+      <h1 id="name">Mohammadkazem Jamshidi</h1>
+      <p class="role" id="role">CEO</p>
+    </header>
+
+    <div class="primary-actions">
+      <button class="btn-primary" id="saveVcard" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+        Save Contact (vCard)
+      </button>
+    </div>
+
+    <nav class="links" id="links" aria-label="Contact links"></nav>
+
+    <footer class="footer">
+      <span id="domainText">mkjamshidi.github.io</span>
+      <button class="copy-btn" id="copyLink" type="button">Copy Link</button>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================
+    // CONFIG: Edit your details below — links & vCard auto-update
+    // =========================================================
+    const CONFIG = {
+      firstName: "Mohammadkazem",
+      lastName: "Jamshidi",
+      title: "CEO",
+      phone: "", // e.g. "+989121234567"
+      email: "mk.jamshidi@shoottshoot.com",
+      instagram: "mohammadkazemjam", // username or full URL
+      linkedin: "mohammadkazemjam",  // username (in/...) or full URL
+      telegram: "mohammadkazemjam",  // username or full URL
+    };
+
+    const fullName = `${CONFIG.firstName} ${CONFIG.lastName}`.trim();
+    const initials = [CONFIG.firstName, CONFIG.lastName]
+      .filter(Boolean)
+      .map((s) => s[0].toUpperCase())
+      .join("")
+      .slice(0, 2);
+
+    document.title = `${fullName} — ${CONFIG.title}`;
+    document.getElementById("avatar").textContent = initials || "MJ";
+    document.getElementById("name").textContent = fullName;
+    document.getElementById("role").textContent = CONFIG.title;
+
+    const toUrl = (val, base) => {
+      if (!val) return "";
+      const clean = val.trim().replace(/^@/, "");
+      return /^https?:\/\//i.test(clean) ? clean : `${base}${clean}`;
+    };
+
+    const items = [
+      CONFIG.phone && {
+        label: "Phone",
+        value: CONFIG.phone,
+        href: `tel:${CONFIG.phone.replace(/\s+/g, "")}`,
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      },
+      CONFIG.email && {
+        label: "Email",
+        value: CONFIG.email,
+        href: `mailto:${CONFIG.email}`,
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      },
+      CONFIG.instagram && {
+        label: "Instagram",
+        value: `@${CONFIG.instagram.replace(/^@/, "").replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/\/$/, "")}`,
+        href: toUrl(CONFIG.instagram, "https://instagram.com/"),
+        external: true,
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>`,
+      },
+      CONFIG.linkedin && {
+        label: "LinkedIn",
+        value: CONFIG.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//i, "").replace(/\/$/, ""),
+        href: toUrl(CONFIG.linkedin, "https://linkedin.com/in/"),
+        external: true,
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>`,
+      },
+      CONFIG.telegram && {
+        label: "Telegram",
+        value: `@${CONFIG.telegram.replace(/^@/, "").replace(/^https?:\/\/t\.me\//i, "").replace(/\/$/, "")}`,
+        href: toUrl(CONFIG.telegram, "https://t.me/"),
+        external: true,
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`,
+      },
+    ].filter(Boolean);
+
+    const linksEl = document.getElementById("links");
+    const chevronSvg = `<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+
+    items.forEach((item) => {
+      const a = document.createElement("a");
+      a.className = "link-item";
+      a.href = item.href;
+      if (item.external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      a.innerHTML = `
+        <span class="link-icon" aria-hidden="true">${item.icon}</span>
+        <span class="link-meta">
+          <div class="link-label">${item.label}</div>
+          <div class="link-value">${item.value}</div>
+        </span>
+        ${chevronSvg}
+      `;
+      linksEl.appendChild(a);
+    });
+
+    document.getElementById("saveVcard").addEventListener("click", () => {
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:${CONFIG.lastName};${CONFIG.firstName};;;`,
+        `FN:${fullName}`,
+        CONFIG.title ? `TITLE:${CONFIG.title}` : "",
+        CONFIG.phone ? `TEL;TYPE=CELL:${CONFIG.phone}` : "",
+        CONFIG.email ? `EMAIL;TYPE=INTERNET:${CONFIG.email}` : "",
+        `URL:${window.location.href}`,
+        "END:VCARD",
+      ].filter(Boolean);
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${fullName.toLowerCase().replace(/\s+/g, "-")}.vcf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    const copyBtn = document.getElementById("copyLink");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy Link"), 1600);
+      } catch {
+        copyBtn.textContent = "Failed";
+      }
+    });
+  </script>
+</body>
+</html>
