@@ -24,6 +24,7 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 .ev.down::before{background:#ef4444;box-shadow:0 0 14px #ef4444}
 .ev.up2::before{background:#22c55e;box-shadow:0 0 14px #22c55e}
 .ev b{font-size:16px}.ev div{color:#94a3b8;font-size:13px;margin-top:2px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 16px;flex-wrap:wrap}.nav button{background:#334155;color:#f8fafc;border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:14px;cursor:pointer}.nav button:disabled{opacity:.35;cursor:default}.nav input{background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:999px;padding:8px 12px;font-family:inherit;font-size:14px;color-scheme:dark}.range{text-align:center;color:#94a3b8;font-size:12px;margin:-6px 0 12px}
 .note{color:#94a3b8;font-size:13px;margin-top:26px;line-height:2}
 </style>
 </head>
@@ -34,21 +35,14 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 <div class="since">از ساعت ۰۹:۴۱ امروز برقرار است</div>
 
 <div class="card">
-<h2>قطعی روزانه — ۸ روز گذشته</h2>
-<div class="bars">
-<div class="col"><div class="downlab">۲ دقیقه</div><div class="stack"><div class="red" style="height:4px"></div><div class="green"></div></div></div>
-<div class="col"><div class="downlab">۲۷ دقیقه</div><div class="stack"><div class="red" style="height:6px"></div><div class="green"></div></div></div>
-<div class="col"><div class="downlab">وصل</div><div class="stack"><div class="green"></div></div></div>
-<div class="col"><div class="downlab">وصل</div><div class="stack"><div class="green"></div></div></div>
-<div class="col"><div class="downlab">وصل</div><div class="stack"><div class="green"></div></div></div>
-<div class="col"><div class="downlab">وصل</div><div class="stack"><div class="green"></div></div></div>
-<div class="col"><div class="downlab">۴ ساعت و ۵۱ دقیقه</div><div class="stack"><div class="red" style="height:24px"></div><div class="green"></div></div></div>
-<div class="col"><div class="downlab">۹ ساعت و ۴۱ دقیقه</div><div class="stack"><div class="red" style="height:48px"></div><div class="green"></div></div></div>
-</div>
-<div class="labels"><span>۱۵ دسامبر</span><span>۱۶</span><span>۱۷</span><span>۱۸</span><span>۱۹</span><span>۲۰</span><span>۲۱</span><span>۲۲</span></div>
-<div style="text-align:center;color:#94a3b8;font-size:12px;margin-top:8px">بخش قرمز = مدت قطعی هر روز (از ۲۴ ساعت)</div>
-<div class="up">۹۹٫۷۱٪</div>
-<div style="text-align:center;color:#94a3b8;font-size:13px">آپ‌تایم هفته گذشته</div>
+<h2>قطعی روزانه — ۸ روز</h2>
+<div class="nav"><button id="prev" type="button">‹ هفته قبل</button><input id="date" type="date" min="2026-11-10" max="2026-12-22" value="2026-12-22"><button id="next" type="button">هفته بعد ›</button></div>
+<div class="range" id="range"></div>
+<div class="bars" id="bars"></div>
+<div class="labels" id="labels"></div>
+<div style="text-align:center;color:#94a3b8;font-size:12px;margin-top:8px">بخش قرمز = مدت قطعی هر روز (از ۲۴ ساعت) · داده‌ها از ۱۰ نوامبر</div>
+<div class="up" id="uptime"></div>
+<div style="text-align:center;color:#94a3b8;font-size:13px">آپ‌تایم این ۸ روز</div>
 </div>
 
 <div class="card">
@@ -61,5 +55,31 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 </div>
 
 <div class="note">پایش بدون دسترسی به داخل شبکه انجام می‌شود.<br>آخرین به‌روزرسانی: سه‌شنبه ۱ دی ۱۴۰۵ — ساعت ۱۰:۵۲</div>
+<script>
+const DATA={"2026-11-10":5,"2026-11-17":4,"2026-11-19":1,"2026-11-26":2,"2026-11-29":12,"2026-12-15":2,"2026-12-16":27,"2026-12-17":0,"2026-12-18":0,"2026-12-19":0,"2026-12-20":0,"2026-12-21":291,"2026-12-22":581};
+const MIN=new Date(2026,10,10),MAX=new Date(2026,11,22);
+const MONTHS=["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"];
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmt=m=>m===0?"وصل":m<60?fa(m)+" دقیقه":fa(Math.floor(m/60))+" ساعت"+(m%60?" و "+fa(m%60)+" دقیقه":"");
+let end=new Date(MAX);
+function render(){
+ end=new Date(Math.min(MAX,Math.max(MIN,end)));
+ const days=[...Array(8)].map((_,i)=>{const d=new Date(end);d.setDate(d.getDate()-7+i);return d});
+ let total=0;
+ document.getElementById("bars").innerHTML=days.map(d=>{const m=d<MIN?0:(DATA[key(d)]||0);total+=m;const r=m?Math.max(3,Math.round(m/1440*120)):0;
+  return `<div class="col"><div class="downlab">${fmt(m)}</div><div class="stack">${r?`<div class="red" style="height:${r}px"></div>`:""}<div class="green"></div></div></div>`}).join("");
+ document.getElementById("labels").innerHTML=days.map((d,i)=>`<span>${fa(d.getDate())}${i===0||d.getDate()===1?" "+MONTHS[d.getMonth()]:""}</span>`).join("");
+ document.getElementById("range").textContent=fa(days[0].getDate())+" "+MONTHS[days[0].getMonth()]+" تا "+fa(end.getDate())+" "+MONTHS[end.getMonth()];
+ document.getElementById("uptime").textContent=fa((100-total/(8*1440)*100).toFixed(2)).replace(".", "٫")+"٪";
+ document.getElementById("date").value=key(end);
+ document.getElementById("prev").disabled=end<=MIN;
+ document.getElementById("next").disabled=end>=MAX;
+}
+document.getElementById("prev").onclick=()=>{end.setDate(end.getDate()-7);render()};
+document.getElementById("next").onclick=()=>{end.setDate(end.getDate()+7);render()};
+document.getElementById("date").onchange=e=>{if(e.target.value){end=new Date(e.target.value+"T12:00:00");render()}};
+render();
+</script>
 </body>
 </html>
