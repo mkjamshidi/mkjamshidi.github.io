@@ -25,7 +25,7 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 .ev.up2::before{background:#22c55e;box-shadow:0 0 14px #22c55e}
 .ev b{font-size:16px}.ev div{color:#94a3b8;font-size:13px;margin-top:2px}
 .tabs{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}.tabs button{background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:14px;cursor:pointer}.tabs button.on{background:#16a34a;color:#fff;border-color:#16a34a}#graph{width:100%;height:auto;display:block;direction:ltr}.stats{display:flex;justify-content:space-around;margin-top:12px}.stats div{display:flex;flex-direction:column;align-items:center;gap:2px}.stats i{width:14px;height:14px;border-radius:50%;display:block}.stats b{font-size:17px}.stats span{font-size:12px;color:#94a3b8}
-.nav{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 16px;flex-wrap:wrap}.nav button{background:#334155;color:#f8fafc;border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:14px;cursor:pointer}.nav button:disabled{opacity:.35;cursor:default}.nav input{background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:999px;padding:8px 12px;font-family:inherit;font-size:14px;color-scheme:dark}.range{text-align:center;color:#94a3b8;font-size:12px;margin:-6px 0 12px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 16px;flex-wrap:wrap}.nav button{background:#334155;color:#f8fafc;border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:14px;cursor:pointer}.nav button:disabled{opacity:.35;cursor:default}.nav select{background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:999px;padding:8px 12px;font-family:inherit;font-size:14px;color-scheme:dark}.range{text-align:center;color:#94a3b8;font-size:12px;margin:-6px 0 12px}
 .note{color:#94a3b8;font-size:13px;margin-top:26px;line-height:2}
 </style>
 </head>
@@ -39,7 +39,7 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 <div class="tabs" id="tabs">
 <button data-v="day" class="on">روزانه</button><button data-v="week">هفتگی</button><button data-v="month">ماهانه</button><button data-v="year">سالانه</button>
 </div>
-<div class="nav"><button id="prev" type="button">‹ قبل</button><input id="date" type="date" min="2026-11-10" max="2026-12-22" value="2026-12-22"><button id="next" type="button">بعد ›</button></div>
+<div class="nav"><button id="prev" type="button">‹ قبل</button><select id="jday" aria-label="روز"></select><select id="jmonth" aria-label="ماه"></select><select id="jyear" aria-label="سال"></select><button id="next" type="button">بعد ›</button></div>
 <div class="range" id="range"></div>
 <svg id="graph" viewBox="0 0 520 220" role="img" aria-label="نمودار قطعی"></svg>
 <div class="stats">
@@ -69,6 +69,23 @@ const JALY=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{month:"long",year:"nume
 const JALD=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{day:"numeric"});
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+
+// Jalali <-> Gregorian conversion (jalaali algorithm)
+const _div=(a,b)=>~~(a/b),_mod=(a,b)=>a-~~(a/b)*b;
+function jalCal(jy){const breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];const bl=breaks.length;let gy=jy+621,leapJ=-14,jp=breaks[0];if(jy<jp||jy>=breaks[bl-1])throw new Error("year");for(let i=1;i<bl;i++){const jm=breaks[i],jump=jm-jp;if(jy<jm){let n=jy-jp;leapJ+=_div(n,33)*8+_div(_mod(n,33)+3,4);if(_mod(jump,33)===4&&jump-n===4)leapJ++;const leapG=_div(gy,4)-_div((_div(gy,100)+1)*3,4)-150;const march=20+leapJ-leapG;if(jump-n<6)n=n-jump+_div(jump+4,33)*33;let leap=_mod(_mod(n+1,33)-1,4);if(leap===-1)leap=4;return{leap,gy,march};}leapJ+=_div(jump,33)*8+_div(_mod(jump,33),4);jp=jm;}}
+const g2d=(gy,gm,gd)=>{let d=_div((gy+_div(gm-8,6)+100100)*1461,4)+_div(153*_mod(gm+9,12)+2,5)+gd-34840408;d=d-_div(_div(gy+100100+_div(gm-8,6),100)*3,4)+752;return d;};
+const d2g=jdn=>{let j=4*jdn+139361631;j=j+_div(_div(4*jdn+183187720,146097)*3,4)*4-3908;const i=_div(_mod(j,1461),4)*5+308;const gd=_div(_mod(i,153),5)+1,gm=_mod(_div(i,153),12)+1,gy=_div(j,1461)-100100+_div(8-gm,6);return{gy,gm,gd};};
+const j2d=(jy,jm,jd)=>{const r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-_div(jm,7)*(jm-7)+jd-1;};
+function d2j(jdn){const gy=d2g(jdn).gy;let jy=gy-621;const r=jalCal(jy),jdn1f=g2d(gy,3,r.march);let k=jdn-jdn1f;if(k>=0){if(k<=185)return{jy,jm:1+_div(k,31),jd:_mod(k,31)+1};k-=186;}else{jy--;k+=179;if(r.leap===1)k++;}return{jy,jm:7+_div(k,30),jd:_mod(k,30)+1};}
+const toJalali=d=>d2j(g2d(d.getFullYear(),d.getMonth()+1,d.getDate()));
+const fromJalali=(jy,jm,jd)=>{const g=d2g(j2d(jy,jm,jd));return new Date(g.gy,g.gm-1,g.gd,12);};
+const JMONTHS=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+const jdayEl=document.getElementById("jday"),jmonthEl=document.getElementById("jmonth"),jyearEl=document.getElementById("jyear");
+for(let i=1;i<=31;i++)jdayEl.add(new Option(fa(i),i));
+JMONTHS.forEach((m,i)=>jmonthEl.add(new Option(m,i+1)));
+for(let y=toJalali(MIN).jy;y<=toJalali(MAX).jy;y++)jyearEl.add(new Option(fa(y),y));
+function syncPicker(){const j=toJalali(end);jdayEl.value=j.jd;jmonthEl.value=j.jm;jyearEl.value=j.jy;}
+[jdayEl,jmonthEl,jyearEl].forEach(el=>el.onchange=()=>{end=fromJalali(+jyearEl.value,+jmonthEl.value,+jdayEl.value);render();});
 const fmt=m=>m===0?"۰":m<60?fa(Math.round(m))+" د":fa(Math.floor(m/60))+" س"+(Math.round(m%60)?" "+fa(Math.round(m%60))+" د":"");
 const overlap=(a,b)=>EVENTS.reduce((s,[x,y])=>s+Math.max(0,Math.min(b,y)-Math.max(a,x))/60000,0);
 let view="day",end=new Date(MAX);
@@ -97,7 +114,7 @@ function render(){
  document.getElementById("snow").textContent="وصل";
  const titles={day:JAL.format(end),week:"۷ روز تا "+JAL.format(end),month:"۳۰ روز تا "+JAL.format(end),year:"۱۲ ماه تا "+JALY.format(end)};
  document.getElementById("range").textContent=titles[view];
- document.getElementById("date").value=key(end);
+ syncPicker();
  document.getElementById("prev").disabled=end<=MIN;
  document.getElementById("next").disabled=end>=MAX;
  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
@@ -105,7 +122,6 @@ function render(){
 const stepDays=()=>({day:1,week:7,month:30,year:365}[view]);
 document.getElementById("prev").onclick=()=>{end.setDate(end.getDate()-stepDays());render()};
 document.getElementById("next").onclick=()=>{end.setDate(end.getDate()+stepDays());render()};
-document.getElementById("date").onchange=e=>{if(e.target.value){end=new Date(e.target.value+"T12:00:00");render()}};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
 render();
 
