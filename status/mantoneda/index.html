@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پایش اینترنت مانتوندا</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0f172a;color:#f8fafc;text-align:center;padding:24px 16px 40px}
+h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
+.big{width:180px;height:180px;border-radius:50%;margin:28px auto 12px;background:radial-gradient(circle at 35% 30%,#4ade80,#16a34a 70%);box-shadow:0 0 60px #22c55e88;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold;color:#fff;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.since{font-size:17px;color:#bbf7d0}
+.card{background:#1e293b;border-radius:20px;padding:20px;margin:22px auto;max-width:560px;text-align:right}
+.card h2{font-size:17px;margin:0 0 16px;color:#e2e8f0}
+.bars{display:flex;gap:8px;align-items:flex-end;height:120px;direction:ltr}
+.bar{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(#4ade80,#16a34a);position:relative;min-height:8px}
+.bar.bad{background:linear-gradient(#fbbf24,#d97706)}
+.labels{display:flex;gap:8px;direction:ltr;margin-top:8px}
+.labels span{flex:1;font-size:11px;color:#94a3b8;text-align:center}
+.up{font-size:44px;font-weight:bold;color:#4ade80;text-align:center}
+.tl{border-right:3px solid #334155;margin-right:10px;padding-right:20px}
+.ev{position:relative;padding:10px 0}
+.ev::before{content:"";position:absolute;right:-29px;top:14px;width:15px;height:15px;border-radius:50%}
+.ev.down::before{background:#ef4444;box-shadow:0 0 14px #ef4444}
+.ev.up2::before{background:#22c55e;box-shadow:0 0 14px #22c55e}
+.ev b{font-size:16px}.ev div{color:#94a3b8;font-size:13px;margin-top:2px}
+.note{color:#94a3b8;font-size:13px;margin-top:26px;line-height:2}
+</style>
+</head>
+<body>
+<h1>مانتوندا</h1>
+<div class="sub">پایش وضعیت اینترنت</div>
+<div class="big">وصل</div>
+<div class="since">از ساعت ۰۹:۴۱ امروز برقرار است</div>
+
+<div class="card">
+<h2>آپ‌تایم ۷ روز گذشته</h2>
+<div class="bars">
+<div class="bar" style="height:100%"></div>
+<div class="bar" style="height:100%"></div>
+<div class="bar" style="height:100%"></div>
+<div class="bar" style="height:99%"></div>
+<div class="bar" style="height:100%"></div>
+<div class="bar" style="height:98%"></div>
+<div class="bar" style="height:99%"></div>
+</div>
+<div class="labels"><span>۱۴</span><span>۱۵</span><span>۱۶</span><span>۱۷</span><span>۱۸</span><span>۱۹</span><span>۲۰</span></div>
+<div class="up">۹۹٫۷۱٪</div>
+<div style="text-align:center;color:#94a3b8;font-size:13px">آپ‌تایم هفته گذشته</div>
+</div>
+
+<div class="card">
+<h2>آخرین قطعی</h2>
+<div class="tl">
+<div class="ev down"><b>🔴 قطع شد</b><div>دوشنبه ۳۰ آذر — ساعت ۱۹:۰۹</div></div>
+<div class="ev up2"><b>🟢 وصل شد</b><div>سه‌شنبه ۱ دی — ساعت ۰۹:۴۱</div></div>
+</div>
+<div style="text-align:center;margin-top:14px;font-size:16px">مدت قطعی: <b>۱۴ ساعت و ۳۲ دقیقه</b></div>
+</div>
+
+<div class="note">پایش بدون دسترسی به داخل شبکه انجام می‌شود.<br>آخرین به‌روزرسانی: سه‌شنبه ۱ دی ۱۴۰۵ — ساعت ۱۰:۵۲</div>
+</body>
+</html>
