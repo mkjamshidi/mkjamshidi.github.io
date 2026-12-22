@@ -24,6 +24,7 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 .ev.down::before{background:#ef4444;box-shadow:0 0 14px #ef4444}
 .ev.up2::before{background:#22c55e;box-shadow:0 0 14px #22c55e}
 .ev b{font-size:16px}.ev div{color:#94a3b8;font-size:13px;margin-top:2px}
+.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}.tabs button{background:#0f172a;color:#94a3b8;border:1px solid #334155;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:14px;cursor:pointer}.tabs button.on{background:#16a34a;color:#fff;border-color:#16a34a}#graph{width:100%;height:auto;display:block;direction:ltr}.stats{display:flex;justify-content:space-around;margin-top:12px}.stats div{display:flex;flex-direction:column;align-items:center;gap:2px}.stats i{width:14px;height:14px;border-radius:50%;display:block}.stats b{font-size:17px}.stats span{font-size:12px;color:#94a3b8}
 .nav{display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 16px;flex-wrap:wrap}.nav button{background:#334155;color:#f8fafc;border:0;border-radius:999px;padding:9px 16px;font-family:inherit;font-size:14px;cursor:pointer}.nav button:disabled{opacity:.35;cursor:default}.nav input{background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:999px;padding:8px 12px;font-family:inherit;font-size:14px;color-scheme:dark}.range{text-align:center;color:#94a3b8;font-size:12px;margin:-6px 0 12px}
 .note{color:#94a3b8;font-size:13px;margin-top:26px;line-height:2}
 </style>
@@ -35,14 +36,18 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 <div class="since">از ساعت ۰۹:۴۱ امروز برقرار است</div>
 
 <div class="card">
-<h2>قطعی روزانه — ۸ روز</h2>
-<div class="nav"><button id="prev" type="button">‹ هفته قبل</button><input id="date" type="date" min="2026-11-10" max="2026-12-22" value="2026-12-22"><button id="next" type="button">هفته بعد ›</button></div>
+<div class="tabs" id="tabs">
+<button data-v="day" class="on">روزانه</button><button data-v="week">هفتگی</button><button data-v="month">ماهانه</button><button data-v="year">سالانه</button>
+</div>
+<div class="nav"><button id="prev" type="button">‹ قبل</button><input id="date" type="date" min="2026-11-10" max="2026-12-22" value="2026-12-22"><button id="next" type="button">بعد ›</button></div>
 <div class="range" id="range"></div>
-<div class="bars" id="bars"></div>
-<div class="labels" id="labels"></div>
-<div style="text-align:center;color:#94a3b8;font-size:12px;margin-top:8px">بخش قرمز = مدت قطعی هر روز (از ۲۴ ساعت) · داده‌ها از ۱۰ نوامبر</div>
-<div class="up" id="uptime"></div>
-<div style="text-align:center;color:#94a3b8;font-size:13px">آپ‌تایم این ۸ روز</div>
+<svg id="graph" viewBox="0 0 520 220" role="img" aria-label="نمودار قطعی"></svg>
+<div class="stats">
+<div><i style="background:#ef4444"></i><b id="smax">–</b><span>بیشینه</span></div>
+<div><i style="background:#f59e0b"></i><b id="savg">–</b><span>میانگین</span></div>
+<div><i style="background:#22c55e"></i><b id="snow">–</b><span>اکنون</span></div>
+</div>
+<div class="range">قطعی (دقیقه) · داده‌ها از ۱۰ نوامبر</div>
 </div>
 
 <div class="card">
@@ -56,30 +61,50 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 
 <div class="note">پایش بدون دسترسی به داخل شبکه انجام می‌شود.<br>آخرین به‌روزرسانی: سه‌شنبه ۱ دی ۱۴۰۵ — ساعت ۱۰:۵۲</div>
 <script>
-const DATA={"2026-11-10":5,"2026-11-17":4,"2026-11-19":1,"2026-11-26":2,"2026-11-29":12,"2026-12-15":2,"2026-12-16":27,"2026-12-17":0,"2026-12-18":0,"2026-12-19":0,"2026-12-20":0,"2026-12-21":291,"2026-12-22":581};
+const EVENTS=[["2026-11-10T17:09","2026-11-10T17:14"],["2026-11-17T15:23","2026-11-17T15:24"],["2026-11-17T17:18","2026-11-17T17:19"],["2026-11-17T19:32","2026-11-17T19:33"],["2026-11-17T20:38","2026-11-17T20:39"],["2026-11-19T21:54","2026-11-19T21:55"],["2026-11-26T16:26","2026-11-26T16:28"],["2026-11-29T16:02","2026-11-29T16:03"],["2026-11-29T16:23","2026-11-29T16:24"],["2026-11-29T16:51","2026-11-29T17:00"],["2026-12-15T20:02","2026-12-15T20:04"],["2026-12-16T12:38","2026-12-16T13:02"],["2026-12-16T16:43","2026-12-16T16:45"],["2026-12-16T18:37","2026-12-16T18:38"],["2026-12-21T19:09","2026-12-22T09:41"]].map(e=>e.map(s=>new Date(s)));
 const MIN=new Date(2026,10,10),MAX=new Date(2026,11,22);
 const MONTHS=["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"];
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const fmt=m=>m===0?"وصل":m<60?fa(m)+" دقیقه":fa(Math.floor(m/60))+" ساعت"+(m%60?" و "+fa(m%60)+" دقیقه":"");
-let end=new Date(MAX);
+const fmt=m=>m===0?"۰":m<60?fa(Math.round(m))+" د":fa(Math.floor(m/60))+" س"+(Math.round(m%60)?" "+fa(Math.round(m%60))+" د":"");
+const overlap=(a,b)=>EVENTS.reduce((s,[x,y])=>s+Math.max(0,Math.min(b,y)-Math.max(a,x))/60000,0);
+let view="day",end=new Date(MAX);
+function series(){
+ if(view==="day")return [...Array(24)].map((_,i)=>{const a=new Date(end);a.setHours(i,0,0,0);const b=new Date(a);b.setHours(i+1);return{v:overlap(a,b),l:fa(i)}});
+ if(view==="week"||view==="month"){const n=view==="week"?7:30;return [...Array(n)].map((_,i)=>{const a=new Date(end);a.setDate(a.getDate()-n+1+i);a.setHours(0,0,0,0);const b=new Date(a);b.setDate(b.getDate()+1);return{v:overlap(a,b),l:fa(a.getDate())}})}
+ return [...Array(12)].map((_,i)=>{const a=new Date(end.getFullYear(),end.getMonth()-11+i,1),b=new Date(end.getFullYear(),end.getMonth()-10+i,1);return{v:overlap(a,b),l:MONTHS[a.getMonth()].slice(0,3)}});
+}
 function render(){
- end=new Date(Math.min(MAX,Math.max(MIN,end)));
- const days=[...Array(8)].map((_,i)=>{const d=new Date(end);d.setDate(d.getDate()-7+i);return d});
- let total=0;
- document.getElementById("bars").innerHTML=days.map(d=>{const m=d<MIN?0:(DATA[key(d)]||0);total+=m;const r=m?Math.max(3,Math.round(m/1440*120)):0;
-  return `<div class="col"><div class="downlab">${fmt(m)}</div><div class="stack">${r?`<div class="red" style="height:${r}px"></div>`:""}<div class="green"></div></div></div>`}).join("");
- document.getElementById("labels").innerHTML=days.map((d,i)=>`<span>${fa(d.getDate())}${i===0||d.getDate()===1?" "+MONTHS[d.getMonth()]:""}</span>`).join("");
- document.getElementById("range").textContent=fa(days[0].getDate())+" "+MONTHS[days[0].getMonth()]+" تا "+fa(end.getDate())+" "+MONTHS[end.getMonth()];
- document.getElementById("uptime").textContent=fa((100-total/(8*1440)*100).toFixed(2)).replace(".", "٫")+"٪";
+ end=new Date(Math.min(MAX,Math.max(MIN,end)));end.setHours(12,0,0,0);
+ const s=series(),W=520,H=220,L=44,R=8,T=12,B=28,pw=W-L-R,ph=H-T-B;
+ const ymax=Math.max(10,...s.map(p=>p.v))*1.15;
+ const X=i=>L+pw*i/(s.length-1),Y=v=>T+ph*(1-v/ymax);
+ let g="";
+ for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#334155" stroke-width="1"/><text x="${L-6}" y="${y+4}" fill="#94a3b8" font-size="11" text-anchor="end">${fa(Math.round(v))}</text>`}
+ const pts=s.map((p,i)=>`${X(i)},${Y(p.v)}`).join(" ");
+ g+=`<polygon points="${L},${T+ph} ${pts} ${W-R},${T+ph}" fill="#22c55e" fill-opacity="0.45"/>`;
+ g+=`<polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const step=Math.ceil(s.length/8);
+ s.forEach((p,i)=>{if(i%step===0||i===s.length-1)g+=`<text x="${X(i)}" y="${H-8}" fill="#94a3b8" font-size="11" text-anchor="middle">${p.l}</text>`});
+ document.getElementById("graph").innerHTML=g;
+ const vals=s.map(p=>p.v);
+ document.getElementById("smax").textContent=fmt(Math.max(...vals));
+ document.getElementById("savg").textContent=fmt(vals.reduce((a,b)=>a+b,0)/vals.length);
+ document.getElementById("snow").textContent="وصل";
+ const titles={day:fa(end.getDate())+" "+MONTHS[end.getMonth()],week:"۷ روز تا "+fa(end.getDate())+" "+MONTHS[end.getMonth()],month:"۳۰ روز تا "+fa(end.getDate())+" "+MONTHS[end.getMonth()],year:"۱۲ ماه تا "+MONTHS[end.getMonth()]+" "+fa(end.getFullYear())};
+ document.getElementById("range").textContent=titles[view];
  document.getElementById("date").value=key(end);
  document.getElementById("prev").disabled=end<=MIN;
  document.getElementById("next").disabled=end>=MAX;
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
 }
-document.getElementById("prev").onclick=()=>{end.setDate(end.getDate()-7);render()};
-document.getElementById("next").onclick=()=>{end.setDate(end.getDate()+7);render()};
+const stepDays=()=>({day:1,week:7,month:30,year:365}[view]);
+document.getElementById("prev").onclick=()=>{end.setDate(end.getDate()-stepDays());render()};
+document.getElementById("next").onclick=()=>{end.setDate(end.getDate()+stepDays());render()};
 document.getElementById("date").onchange=e=>{if(e.target.value){end=new Date(e.target.value+"T12:00:00");render()}};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
 render();
+
 </script>
 </body>
 </html>
