@@ -47,7 +47,7 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 <div><i style="background:#f59e0b"></i><b id="savg">–</b><span>میانگین</span></div>
 <div><i style="background:#22c55e"></i><b id="snow">–</b><span>اکنون</span></div>
 </div>
-<div class="range">قطعی (دقیقه) · داده‌ها از ۱۹ آبان</div>
+<div class="range" style="margin:16px 0 0">قطعی (دقیقه) · داده‌ها از ۱۹ آبان</div>
 </div>
 
 <div class="card">
@@ -79,16 +79,17 @@ function series(){
 }
 function render(){
  end=new Date(Math.min(MAX,Math.max(MIN,end)));end.setHours(12,0,0,0);
- const s=series(),W=520,H=220,L=44,R=8,T=12,B=28,pw=W-L-R,ph=H-T-B;
+ const s=series(),W=520,H=220,L=48,R=26,T=16,B=34,pw=W-L-R,ph=H-T-B;
  const ymax=Math.max(10,...s.map(p=>p.v))*1.15;
  const X=i=>L+pw*i/(s.length-1),Y=v=>T+ph*(1-v/ymax);
  let g="";
- for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#334155" stroke-width="1"/><text x="${L-6}" y="${y+4}" fill="#94a3b8" font-size="11" text-anchor="end">${fa(Math.round(v))}</text>`}
- const pts=s.map((p,i)=>`${X(i)},${Y(p.v)}`).join(" ");
+ for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);g+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#334155" stroke-width="1"/><text x="${L-7}" y="${i===0?y-5:y+4}" fill="#cbd5e1" font-size="12" text-anchor="end">${fa(Math.round(v))}</text>`}
+ const pts=s.map((p,i)=>`${X(i)},${Y(p.v)}`).join(" "),vals0=s.map(p=>p.v);
  g+=`<polygon points="${L},${T+ph} ${pts} ${W-R},${T+ph}" fill="#22c55e" fill-opacity="0.45"/>`;
  g+=`<polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linejoin="round"/>`;
- const step=Math.ceil(s.length/8);
- s.forEach((p,i)=>{if(i%step===0||i===s.length-1)g+=`<text x="${X(i)}" y="${H-8}" fill="#94a3b8" font-size="11" text-anchor="middle">${p.l}</text>`});
+ const step=Math.ceil(s.length/8),mi=vals0.indexOf(Math.max(...vals0));
+ g+=`<circle cx="${X(mi)}" cy="${Y(s[mi].v)}" r="5" fill="#ef4444" stroke="#fff" stroke-width="2"/>`;
+ s.forEach((p,i)=>{if((i%step===0&&s.length-1-i>=step)||i===s.length-1)g+=`<text x="${X(i)}" y="${H-10}" fill="#cbd5e1" font-size="12" text-anchor="middle">${p.l}</text>`});
  document.getElementById("graph").innerHTML=g;
  const vals=s.map(p=>p.v);
  document.getElementById("smax").textContent=fmt(Math.max(...vals));
@@ -119,8 +120,8 @@ function drawClock(){
  EVENTS.forEach(([a,b])=>{const s=Math.max(a,day),e=Math.min(b,new Date(Math.min(now,day.getTime()+86400000)));if(e>s)g+=arc((s-day)/60000,(e-day)/60000,"#ef4444")});
  [0,6,12,18].forEach(hh=>{const a=(hh/24)*2*Math.PI-Math.PI/2;g+=`<text x="${cx+104*Math.cos(a)}" y="${cy+104*Math.sin(a)+4}" fill="#94a3b8" font-size="13" text-anchor="middle">${fa(hh)}</text>`});
  const[hx,hy]=pt(nowM);
- g+=`<line x1="${cx}" y1="${cy}" x2="${cx+(hx-cx)*0.78}" y2="${cy+(hy-cy)*0.78}" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#f8fafc"/>`;
- g+=`<text x="${cx}" y="${cy+34}" fill="#4ade80" font-size="24" font-weight="bold" text-anchor="middle">وصل</text>`;
+ g+=`<line x1="${cx}" y1="${cy}" x2="${cx+(hx-cx)*0.58}" y2="${cy+(hy-cy)*0.58}" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#f8fafc"/>`;
+ g+=`<rect x="${cx-34}" y="${cy+16}" width="68" height="34" rx="17" fill="#0f172a" fill-opacity="0.88"/><text x="${cx}" y="${cy+41}" fill="#4ade80" font-size="24" font-weight="bold" text-anchor="middle">وصل</text>`;
  document.getElementById("clock").innerHTML=g;
 }
 drawClock();setInterval(drawClock,60000);
