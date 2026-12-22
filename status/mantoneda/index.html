@@ -32,7 +32,7 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 <body>
 <h1>مانتوندا</h1>
 <div class="sub">پایش وضعیت اینترنت</div>
-<div class="big">وصل</div>
+<svg id="clock" viewBox="0 0 220 220" style="width:220px;height:220px;margin:20px auto 8px;display:block"></svg>
 <div class="since">از ساعت ۰۹:۴۱ امروز برقرار است</div>
 
 <div class="card">
@@ -47,7 +47,7 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 <div><i style="background:#f59e0b"></i><b id="savg">–</b><span>میانگین</span></div>
 <div><i style="background:#22c55e"></i><b id="snow">–</b><span>اکنون</span></div>
 </div>
-<div class="range">قطعی (دقیقه) · داده‌ها از ۱۰ نوامبر</div>
+<div class="range">قطعی (دقیقه) · داده‌ها از ۱۹ آبان</div>
 </div>
 
 <div class="card">
@@ -63,7 +63,10 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 <script>
 const EVENTS=[["2026-11-10T17:09","2026-11-10T17:14"],["2026-11-17T15:23","2026-11-17T15:24"],["2026-11-17T17:18","2026-11-17T17:19"],["2026-11-17T19:32","2026-11-17T19:33"],["2026-11-17T20:38","2026-11-17T20:39"],["2026-11-19T21:54","2026-11-19T21:55"],["2026-11-26T16:26","2026-11-26T16:28"],["2026-11-29T16:02","2026-11-29T16:03"],["2026-11-29T16:23","2026-11-29T16:24"],["2026-11-29T16:51","2026-11-29T17:00"],["2026-12-15T20:02","2026-12-15T20:04"],["2026-12-16T12:38","2026-12-16T13:02"],["2026-12-16T16:43","2026-12-16T16:45"],["2026-12-16T18:37","2026-12-16T18:38"],["2026-12-21T19:09","2026-12-22T09:41"]].map(e=>e.map(s=>new Date(s)));
 const MIN=new Date(2026,10,10),MAX=new Date(2026,11,22);
-const MONTHS=["ژانویه","فوریه","مارس","آوریل","مه","ژوئن","ژوئیه","اوت","سپتامبر","اکتبر","نوامبر","دسامبر"];
+const JAL=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{day:"numeric",month:"long"});
+const JALM=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{month:"long"});
+const JALY=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{month:"long",year:"numeric"});
+const JALD=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{day:"numeric"});
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const fmt=m=>m===0?"۰":m<60?fa(Math.round(m))+" د":fa(Math.floor(m/60))+" س"+(Math.round(m%60)?" "+fa(Math.round(m%60))+" د":"");
@@ -71,8 +74,8 @@ const overlap=(a,b)=>EVENTS.reduce((s,[x,y])=>s+Math.max(0,Math.min(b,y)-Math.ma
 let view="day",end=new Date(MAX);
 function series(){
  if(view==="day")return [...Array(24)].map((_,i)=>{const a=new Date(end);a.setHours(i,0,0,0);const b=new Date(a);b.setHours(i+1);return{v:overlap(a,b),l:fa(i)}});
- if(view==="week"||view==="month"){const n=view==="week"?7:30;return [...Array(n)].map((_,i)=>{const a=new Date(end);a.setDate(a.getDate()-n+1+i);a.setHours(0,0,0,0);const b=new Date(a);b.setDate(b.getDate()+1);return{v:overlap(a,b),l:fa(a.getDate())}})}
- return [...Array(12)].map((_,i)=>{const a=new Date(end.getFullYear(),end.getMonth()-11+i,1),b=new Date(end.getFullYear(),end.getMonth()-10+i,1);return{v:overlap(a,b),l:MONTHS[a.getMonth()].slice(0,3)}});
+ if(view==="week"||view==="month"){const n=view==="week"?7:30;return [...Array(n)].map((_,i)=>{const a=new Date(end);a.setDate(a.getDate()-n+1+i);a.setHours(0,0,0,0);const b=new Date(a);b.setDate(b.getDate()+1);return{v:overlap(a,b),l:JALD.format(a)}})}
+ return [...Array(12)].map((_,i)=>{const a=new Date(end.getFullYear(),end.getMonth()-11+i,1),b=new Date(end.getFullYear(),end.getMonth()-10+i,1);return{v:overlap(a,b),l:JALM.format(a).slice(0,3)}});
 }
 function render(){
  end=new Date(Math.min(MAX,Math.max(MIN,end)));end.setHours(12,0,0,0);
@@ -91,7 +94,7 @@ function render(){
  document.getElementById("smax").textContent=fmt(Math.max(...vals));
  document.getElementById("savg").textContent=fmt(vals.reduce((a,b)=>a+b,0)/vals.length);
  document.getElementById("snow").textContent="وصل";
- const titles={day:fa(end.getDate())+" "+MONTHS[end.getMonth()],week:"۷ روز تا "+fa(end.getDate())+" "+MONTHS[end.getMonth()],month:"۳۰ روز تا "+fa(end.getDate())+" "+MONTHS[end.getMonth()],year:"۱۲ ماه تا "+MONTHS[end.getMonth()]+" "+fa(end.getFullYear())};
+ const titles={day:JAL.format(end),week:"۷ روز تا "+JAL.format(end),month:"۳۰ روز تا "+JAL.format(end),year:"۱۲ ماه تا "+JALY.format(end)};
  document.getElementById("range").textContent=titles[view];
  document.getElementById("date").value=key(end);
  document.getElementById("prev").disabled=end<=MIN;
@@ -104,6 +107,23 @@ document.getElementById("next").onclick=()=>{end.setDate(end.getDate()+stepDays(
 document.getElementById("date").onchange=e=>{if(e.target.value){end=new Date(e.target.value+"T12:00:00");render()}};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
 render();
+
+function drawClock(){
+ const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tehran"}));
+ const day=new Date(now);day.setHours(0,0,0,0);
+ const cx=110,cy=110,r=84;
+ const pt=m=>{const a=(m/1440)*2*Math.PI-Math.PI/2;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const arc=(m1,m2,color)=>{if(m2<=m1)return"";const[x1,y1]=pt(m1),[x2,y2]=pt(m2);return `<path d="M ${x1} ${y1} A ${r} ${r} 0 ${m2-m1>720?1:0} 1 ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="26"/>`};
+ const nowM=now.getHours()*60+now.getMinutes();
+ let g=arc(0,1440,"#334155")+arc(0,nowM,"#22c55e");
+ EVENTS.forEach(([a,b])=>{const s=Math.max(a,day),e=Math.min(b,new Date(Math.min(now,day.getTime()+86400000)));if(e>s)g+=arc((s-day)/60000,(e-day)/60000,"#ef4444")});
+ [0,6,12,18].forEach(hh=>{const a=(hh/24)*2*Math.PI-Math.PI/2;g+=`<text x="${cx+104*Math.cos(a)}" y="${cy+104*Math.sin(a)+4}" fill="#94a3b8" font-size="13" text-anchor="middle">${fa(hh)}</text>`});
+ const[hx,hy]=pt(nowM);
+ g+=`<line x1="${cx}" y1="${cy}" x2="${cx+(hx-cx)*0.78}" y2="${cy+(hy-cy)*0.78}" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="#f8fafc"/>`;
+ g+=`<text x="${cx}" y="${cy+34}" fill="#4ade80" font-size="24" font-weight="bold" text-anchor="middle">وصل</text>`;
+ document.getElementById("clock").innerHTML=g;
+}
+drawClock();setInterval(drawClock,60000);
 
 </script>
 </body>
