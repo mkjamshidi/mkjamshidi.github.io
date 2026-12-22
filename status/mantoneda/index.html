@@ -12,7 +12,7 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 .since{font-size:17px;color:#bbf7d0}
 .card{background:#1e293b;border-radius:20px;padding:20px;margin:22px auto;max-width:560px;text-align:right}
 .card h2{font-size:17px;margin:0 0 16px;color:#e2e8f0}
-.bars{display:flex;gap:8px;align-items:flex-end;height:120px;direction:ltr}
+.bars{display:flex;gap:8px;align-items:flex-end;height:140px;direction:ltr}.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.downlab{font-size:11px;color:#fca5a5;text-align:center;margin-bottom:4px;min-height:14px}.stack{height:120px;display:flex;flex-direction:column;border-radius:8px 8px 0 0;overflow:hidden;background:#16a34a}.red{background:linear-gradient(#ef4444,#b91c1c);width:100%}.green{background:linear-gradient(#4ade80,#16a34a);flex:1}
 .bar{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(#4ade80,#16a34a);position:relative;min-height:8px}
 .bar.bad{background:linear-gradient(#fbbf24,#d97706)}
 .labels{display:flex;gap:8px;direction:ltr;margin-top:8px}
@@ -34,17 +34,19 @@ h1{font-size:28px;margin:8px 0 4px}.sub{color:#94a3b8;font-size:14px}
 <div class="since">از ساعت ۰۹:۴۱ امروز برقرار است</div>
 
 <div class="card">
-<h2>آپ‌تایم ۷ روز گذشته</h2>
+<h2>قطعی روزانه — ۸ روز گذشته</h2>
 <div class="bars">
-<div class="bar" style="height:100%"></div>
-<div class="bar" style="height:100%"></div>
-<div class="bar" style="height:100%"></div>
-<div class="bar" style="height:99%"></div>
-<div class="bar" style="height:100%"></div>
-<div class="bar" style="height:98%"></div>
-<div class="bar" style="height:99%"></div>
+<div class="col"><div class="downlab">۲ دقیقه</div><div class="stack"><div class="red" style="height:4px"></div><div class="green"></div></div></div>
+<div class="col"><div class="downlab">۲۷ دقیقه</div><div class="stack"><div class="red" style="height:6px"></div><div class="green"></div></div></div>
+<div class="col"><div class="downlab">بدون قطعی</div><div class="stack"><div class="green"></div></div></div>
+<div class="col"><div class="downlab">بدون قطعی</div><div class="stack"><div class="green"></div></div></div>
+<div class="col"><div class="downlab">بدون قطعی</div><div class="stack"><div class="green"></div></div></div>
+<div class="col"><div class="downlab">بدون قطعی</div><div class="stack"><div class="green"></div></div></div>
+<div class="col"><div class="downlab">۴ ساعت و ۵۱ دقیقه</div><div class="stack"><div class="red" style="height:24px"></div><div class="green"></div></div></div>
+<div class="col"><div class="downlab">۹ ساعت و ۴۱ دقیقه</div><div class="stack"><div class="red" style="height:48px"></div><div class="green"></div></div></div>
 </div>
-<div class="labels"><span>۱۴</span><span>۱۵</span><span>۱۶</span><span>۱۷</span><span>۱۸</span><span>۱۹</span><span>۲۰</span></div>
+<div class="labels"><span>۱۵ دسامبر</span><span>۱۶</span><span>۱۷</span><span>۱۸</span><span>۱۹</span><span>۲۰</span><span>۲۱</span><span>۲۲</span></div>
+<div style="text-align:center;color:#94a3b8;font-size:12px;margin-top:8px">بخش قرمز = مدت قطعی هر روز (از ۲۴ ساعت)</div>
 <div class="up">۹۹٫۷۱٪</div>
 <div style="text-align:center;color:#94a3b8;font-size:13px">آپ‌تایم هفته گذشته</div>
 </div>
